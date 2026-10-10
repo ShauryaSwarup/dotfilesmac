@@ -28,6 +28,7 @@ the source of truth, `$HOME` symlinks into it.
 │   ├── gitconfig               # → ~/.gitconfig
 │   ├── gitconfig-ss            # → ~/.gitconfig-ss (ss-worktree identity)
 │   └── hooks/                  # → ~/.git-hooks (post-checkout identity switch)
+├── tmux/tmux.conf              # → ~/.tmux.conf (TPM + catppuccin)
 ├── p10k/p10k.zsh               # → ~/.p10k.zsh
 ├── nvim/                       # → ~/.config/nvim (neovim config)
 ├── clangd/                     # → ~/.config/clangd (+ ~/.clangd stub header)
@@ -46,6 +47,7 @@ ln -sfn "$PWD/p10k/p10k.zsh"    ~/.p10k.zsh
 ln -sfn "$PWD/git/gitconfig"    ~/.gitconfig
 ln -sfn "$PWD/git/gitconfig-ss" ~/.gitconfig-ss
 ln -sfn "$PWD/git/hooks"        ~/.git-hooks
+ln -sfn "$PWD/tmux/tmux.conf"   ~/.tmux.conf
 ln -sfn "$PWD/nvim"   ~/.config/nvim
 ln -sfn "$PWD/clangd" ~/.config/clangd
 ln -sfn "$PWD/.clangd" ~/.clangd
