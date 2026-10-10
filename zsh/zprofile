@@ -1,0 +1,7 @@
+# ~/.zprofile → symlink to this file (repo: zsh/zprofile).
+# Login shells only — keep tiny; heavy setup lives in ~/.zshrc modules.
+
+typeset -U path
+
+# Docker Desktop (their managed appended block)
+export PATH="$PATH:$HOME/.docker/bin"

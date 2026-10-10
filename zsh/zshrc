@@ -1,0 +1,32 @@
+# ~/.zshrc → symlink to this file (repo: zsh/zshrc).
+# Modular layout — everything real lives in zsh/config/NNN-*.zsh, sourced in glob order.
+# Full layout map: ../README.md
+
+export DFM="$HOME/.config/dotfilesmac"
+
+# ------------------------------------------------------------
+# Powerlevel10k instant prompt (must stay at the very top)
+# ------------------------------------------------------------
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# ------------------------------------------------------------
+# Homebrew — first, so everything below can use brew-installed tools
+# ------------------------------------------------------------
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# ------------------------------------------------------------
+# Modular config (010-…-100-), then the prompt template
+# ------------------------------------------------------------
+if [[ ! -d "$DFM/zsh/config" ]]; then
+  echo "dotfilesmac: missing $DFM/zsh/config — zsh config incomplete" >&2
+else
+  for module in "$DFM"/zsh/config/[0-9][0-9][0-9]-*.zsh(N); do
+    source "$module"
+  done
+fi
+
+# Powerlevel10k must be sourced last
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

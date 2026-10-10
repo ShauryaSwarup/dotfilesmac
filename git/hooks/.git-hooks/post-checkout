@@ -1,0 +1,11 @@
+#!/bin/bash
+
+url=$(git config --get remote.origin.url)
+
+if [[ "$url" == *"github-ss"* ]]; then
+  git config user.email "codingwithshaun@gmail.com"
+  git config user.name "Shaun"
+else
+  git config user.email "srswarup_b21@ce.vjti.ac.in"
+  git config user.name "Shaurya Swarup"
+fi

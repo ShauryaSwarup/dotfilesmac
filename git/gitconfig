@@ -1,0 +1,22 @@
+[user]
+	name = Shaurya Swarup
+	email = srswarup_b21@ce.vjti.ac.in
+[includeIf "gitdir:/Users/shaurya/ss/**"]
+    path = /Users/shaurya/.gitconfig-ss
+[alias]
+	a = add
+	s = status
+	c = commit
+	p = push
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[gpg]
+	format = ssh
+[init]
+	defaultBranch = main
+[core]
+	hooksPath = /Users/shaurya/.git-hooks

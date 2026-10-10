@@ -1,0 +1,8 @@
+# ~/.zshenv → symlink to this file (repo: zsh/zshenv).
+# Sourced by EVERY zsh (interactive or not) — keep it minimal: PATH basics only.
+
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
+# uv's env file (adds ~/.local/bin tooling env such as UV_* vars)
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
