@@ -31,6 +31,10 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
     { import = "lazyvim.plugins.extras.dap.core" },
     { import = "lazyvim.plugins.extras.lang.java" }, -- overrides in plugins/java.lua
+    { import = "lazyvim.plugins.extras.lang.rust" }, -- rust-analyzer comes from rustup, not Mason
+    { import = "lazyvim.plugins.extras.lang.go" },
+    -- Neotest: <leader>t keys for Rust/Go. Java keeps its own buffer-local jdtls test keys.
+    { import = "lazyvim.plugins.extras.test.core" },
     { import = "plugins" },
     -- { import = "lazyvim.plugins.extras.coding.copilot" },
   },
