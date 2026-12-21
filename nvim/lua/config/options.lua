@@ -31,6 +31,9 @@ vim.opt.expandtab = true
 vim.opt.scrolloff = 10
 -- Wait at most 10ms for a terminal key code to finish. 0 can split arrow/Alt keys over ssh or herdr --remote.
 vim.opt.ttimeoutlen = 10
+-- Buffers use resolved paths, but $PWD keeps the shell's symlinked one (e.g. ~/code -> /Volumes/code).
+-- Tools that trust $PWD then disagree with Neovim: `go test` says "directory outside main module".
+vim.env.PWD = vim.uv.cwd()
 vim.opt.inccommand = "split"
 vim.opt.ignorecase = true
 vim.opt.smarttab = true
