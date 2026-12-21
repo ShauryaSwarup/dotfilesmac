@@ -2,7 +2,6 @@ return {
   "akinsho/toggleterm.nvim",
   config = true,
   cmd = "ToggleTerm",
-  build = ":ToggleTerm",
   keys = {
     { "<C-_>", "<cmd>ToggleTerm<cr>", desc = "Toggle terminal" },
   },

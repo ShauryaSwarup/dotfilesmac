@@ -3,9 +3,19 @@
 -- Add any additional options here
 vim.g.mapleader = " "
 
-vim.scriptencoding = "utf-8"
-vim.opt.encoding = "utf-8"
-vim.opt.fileencoding = "utf-8"
+-- Only run Prettier in projects that have a Prettier config, so it can't restyle other teams' code.
+vim.g.lazyvim_prettier_needs_config = true
+
+-- One picker everywhere. Without this, LazyVim falls back to fzf-lua for older installs.
+vim.g.lazyvim_picker = "snacks"
+
+-- Messages/cmdline UI. true: Neovim 0.12's built-in ui2 (experimental). false: noice.nvim.
+-- Change it, then restart Neovim (ZR).
+vim.g.ui2 = true
+if vim.g.ui2 then
+  -- With cmdheight=0, short messages pop up in a corner window instead of the hidden cmdline.
+  require("vim._core.ui2").enable({ msg = { targets = "msg" } })
+end
 
 vim.opt.number = true
 
@@ -19,6 +29,8 @@ vim.opt.cmdheight = 0
 vim.opt.laststatus = 0
 vim.opt.expandtab = true
 vim.opt.scrolloff = 10
+-- Wait at most 10ms for a terminal key code to finish. 0 can split arrow/Alt keys over ssh or herdr --remote.
+vim.opt.ttimeoutlen = 10
 vim.opt.inccommand = "split"
 vim.opt.ignorecase = true
 vim.opt.smarttab = true
@@ -33,10 +45,8 @@ vim.opt.splitbelow = true
 vim.opt.splitright = true
 vim.opt.splitkeep = "cursor"
 
-vim.opt.undofile = true
+-- Custom undodir keeps existing undo history (LazyVim already sets undofile/undolevels).
 vim.opt.undodir = vim.fn.stdpath("cache") .. "/undo"
-vim.opt.undolevels = 10000
-vim.opt.undoreload = 10000 -- useful when reloading buffers
 
 -- ensure undo directory exists
 local undodir = vim.fn.stdpath("cache") .. "/undo"

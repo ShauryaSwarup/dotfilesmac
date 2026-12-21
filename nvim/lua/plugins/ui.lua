@@ -7,9 +7,17 @@ return {
     "nvim-lualine/lualine.nvim",
     enabled = true,
   },
-  -- messages, cmdline and the popupmenu
+  -- snacks: indent guides keep the ┊ look (replaces indent-blankline); no smooth scroll, so scrolling is instant
+  {
+    "folke/snacks.nvim",
+    opts = { indent = { indent = { char = "┊" } }, scroll = { enabled = false } },
+  },
+  -- messages, cmdline and the popupmenu (only when vim.g.ui2 is false, see config/options.lua)
   {
     "folke/noice.nvim",
+    enabled = function()
+      return not vim.g.ui2
+    end,
     opts = function(_, opts)
       table.insert(opts.routes, {
         filter = {
@@ -52,28 +60,16 @@ return {
     end,
   },
 
+  -- noice's notification backend; snacks.notifier takes over when noice is off
   {
     "rcarriga/nvim-notify",
+    enabled = function()
+      return not vim.g.ui2
+    end,
     opts = {
       timeout = 5000,
       background_colour = "#000000",
       render = "wrapped-compact",
-    },
-  },
-  -- LazyGit integration with Telescope
-  {
-    "kdheepak/lazygit.nvim",
-    keys = {
-      {
-        ";c",
-        ":LazyGit<Return>",
-        silent = true,
-        noremap = true,
-      },
-    },
-    -- optional for floating window border decoration
-    dependencies = {
-      "nvim-lua/plenary.nvim",
     },
   },
   {
@@ -93,11 +89,8 @@ return {
       vim.g.db_ui_use_nerd_fonts = 1
     end,
     keys = {
-      {
-
-        "<leader>d",
-        "<cmd>NvimTreeClose<cr><cmd>tabnew<cr><bar><bar><cmd>DBUI<cr>",
-      },
+      -- <leader>D (not <leader>d, which is the debugger group), matching LazyVim's sql extra
+      { "<leader>D", "<cmd>tabnew<cr><cmd>DBUI<cr>", desc = "Database UI (new tab)" },
     },
   },
   -- tmux vim navigator

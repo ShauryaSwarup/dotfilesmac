@@ -30,7 +30,7 @@ return {
           skip_virt_lines = true,
         },
       },
-      buffers = { follow_current_file = { enable = false } },
+      buffers = { follow_current_file = { enabled = false } },
       window = {
         width = 25,
         mappings = {
